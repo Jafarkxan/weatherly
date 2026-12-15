@@ -1,0 +1,140 @@
+
+/* 1. Global reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 2. CSS variables */
+:root {
+  --color-primary: #2563eb;
+  --color-background: #f1f5f9;
+  --color-surface: #ffffff;
+  --color-text: #1e293b;
+  --color-muted: #64748b;
+}
+
+/* 3. Body */
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  min-height: 100vh;
+}
+
+/* 4. Header */
+header {
+  background-color: var(--color-surface);
+  padding: 20px 5%;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+header h1 {
+  color: var(--color-primary);
+  font-size: 28px;
+}
+
+/* 5. Main */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+section {
+  background-color: var(--color-surface);
+  padding: 30px;
+  border-radius: 12px;
+}
+
+section h2 {
+  margin-bottom: 12px;
+}
+
+section p {
+  color: var(--color-muted);
+}
+
+
+
+/* Search section */
+.search-section {
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.search-form {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;   
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+}
+
+.search-form input:focus {
+  border-color: var(--color-primary);
+}
+
+.search-form button {
+  padding: 14px 24px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--color-primary);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.search-form button:hover {
+  background-color: #1d4ed8;
+}
+
+
+/* Responsive design */
+
+/* Tablets and smaller screens */
+@media (max-width: 768px) {
+  main {
+    padding: 30px 16px;
+  }
+
+  section {
+    padding: 24px;
+  }
+}
+
+/* Mobile screens */
+@media (max-width: 480px) {
+  header {
+    padding: 16px 20px;
+  }
+
+  header h1 {
+    font-size: 24px;
+  }
+
+  main {
+    padding: 24px 16px;
+  }
+
+  section {
+    padding: 20px;
+  }
+
+  .search-form {
+    flex-direction: column;
+  }
+
+  .search-form button {
+    width: 100%;
+  }
+}
