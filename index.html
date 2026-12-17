@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weatherly | Weather Forecast</title>
     <script type="module"  src="./js/app.js"></script>
-    <link rel="stylesheet" href="./css/usul.css">
+    <link rel="stylesheet" defer href="./css/usul.css">
 </head>
 <body>
 
@@ -21,13 +21,15 @@
             <h2>Weather Forecast</h2>
             <p>Search for a city to see its weather</p>
 
-            <form class="search-form">
+            <form class="search-form" id="search-form">
 
                 <input 
                     type="text" 
                     required 
                     placeholder="Shaxar nomini kiriting" 
-                    autocomplete="off">
+                    autocomplete="off"
+                    id="city-input"
+                    >
 
                 <button type="submit">
                     Qidirish
@@ -35,6 +37,35 @@
 
             </form>
 
+            <p class="search-message" id="search-message"></p>
+
+        </section>
+
+
+        <section class="weather-section" id="weather-section" hidden>
+        <h2 id="city-name">City</h2>
+
+        <div class="weather-main">
+            <p class="temperature" id="temperature">--°C</p>
+            <p id="weather-description">Weather condition</p>
+        </div>
+
+        <div class="weather-details">
+            <div class="weather-card">
+            <h3>Feels Like</h3>
+            <p id="feels-like">--°C</p>
+            </div>
+
+            <div class="weather-card">
+            <h3>Humidity</h3>
+            <p id="humidity">--%</p>
+            </div>
+
+            <div class="weather-card">
+            <h3>Wind Speed</h3>
+            <p id="wind-speed">-- km/h</p>
+            </div>
+        </div>
         </section>
 
    </main>

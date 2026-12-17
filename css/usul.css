@@ -1,0 +1,130 @@
+/* 1. Global reset */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 2. CSS Variables */
+
+:root{
+    --color-primary: #2563eb;
+    --color-background: #f1f5f9;
+    --color-text: #1e293b;
+    --color-muted: #64748b;
+    --color-surface: #ffffff;
+}
+
+/* 3. Body */
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
+
+/* 4. Header */
+
+header{
+    background-color: var(--color-surface);
+    padding: 20px 5%;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+header h1{
+    font-size: 28px;
+    color: var(--color-primary);
+}
+
+/* 5. Main */
+
+main{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+section{
+    background-color: var(--color-surface);
+    padding: 30px;
+    border-radius: 12px;
+}
+section h2{
+    margin-bottom: 12px;
+}
+section p{
+    color: var(--color-muted);
+}
+
+/* 6. Search-Section */
+.search-section{
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.search-form{
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.search-form input{
+    flex: 1;
+    min-width: 0;
+    padding: 10px 15px;
+    border-radius: 8px;
+
+    border:1px solid #cbd5e1;
+    font-size: 20px;
+    outline: none;
+}
+.search-form input:focus{
+    border-color: var(--color-primary);
+}
+.search-form button{
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    border-radius: 10px;
+    padding: 5px 15px;
+    font-size: 15px ;
+    cursor: pointer;
+    border: none;
+}
+.search-form button:hover{
+    background-color: #1d4ed8;
+}   
+/* 7. Responsice design */
+/* Tablets and small screens */
+@media (max-width:768px){
+    main{
+        padding: 30px 16px;
+    }
+    section{
+        padding: 24px;
+    }
+}
+
+/* 8. Mobile screens */
+
+@media (max-width: 480px){
+    header{
+        padding: 16px 20px;
+    }
+    header h1{
+        font-size: 24px;
+    }
+    main{
+        padding: 24px 16px;
+    }
+
+    section{
+        padding: 20px;
+    }
+    .search-form {
+        flex-direction: column;
+    }
+    .search-form button{
+        width: 100%;
+    }
+}

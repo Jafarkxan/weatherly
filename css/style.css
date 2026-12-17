@@ -98,6 +98,12 @@ section p {
   background-color: #1d4ed8;
 }
 
+.search-message{
+  margin-top: 12px;
+  color: #dc2626;
+  font-size: 14px;
+
+}
 
 /* Responsive design */
 
@@ -136,5 +142,57 @@ section p {
 
   .search-form button {
     width: 100%;
+  }
+}
+
+
+/* Weather section */
+.weather-section {
+  max-width: 650px;
+  margin: 24px auto 0;
+  text-align: center;
+}
+
+.weather-main {
+  margin: 24px 0;
+}
+
+.temperature {
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+#weather-description {
+  margin-top: 8px;
+  color: var(--color-muted);
+}
+
+.weather-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.weather-card {
+  background-color: var(--color-background);
+  padding: 20px 10px;
+  border-radius: 10px;
+}
+
+.weather-card h3 {
+  font-size: 14px;
+  color: var(--color-muted);
+  margin-bottom: 10px;
+}
+
+.weather-card p {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .weather-details {
+    grid-template-columns: 1fr;
   }
 }
