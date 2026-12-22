@@ -1,7 +1,10 @@
 
-import {getCityCoordinates, getWeatherData} from "./api.js";
-import { getWeatherDescription } from "./ui.js";
+import {
+  getCityCoordinates,
+  getWeatherData
+} from "./api.js";
 
+import { getWeatherDescription } from "./ui.js";
 
 const cityInput = document.querySelector("#city-input");
 const searchForm = document.querySelector("#search-form");
@@ -12,8 +15,10 @@ const temperatureElement = document.querySelector("#temperature");
 const feelsLikeElement = document.querySelector("#feels-like");
 const humidityElement = document.querySelector("#humidity");
 const windSpeedElement = document.querySelector("#wind-speed");
-const weatherDescriptionElement = document.querySelector("#weather-description");
-
+const weatherDescriptionElement =
+  document.querySelector("#weather-description");
+const loadingMessage = document.querySelector("#loading-message");
+const searchButton = searchForm.querySelector("button");
 
 searchForm.addEventListener("submit", async function (event) {
   event.preventDefault();
@@ -26,9 +31,11 @@ searchForm.addEventListener("submit", async function (event) {
   }
 
   searchMessage.textContent = "";
+  loadingMessage.hidden = false;
+  searchButton.disabled = true;
+  searchButton.textContent = "Searching...";
 
   try {
-    // 1. Get city coordinates
     const cityData = await getCityCoordinates(city);
 
     if (!cityData) {
@@ -37,18 +44,16 @@ searchForm.addEventListener("submit", async function (event) {
       return;
     }
 
-    // 2. Get weather data
     const weatherData = await getWeatherData(
       cityData.latitude,
       cityData.longitude
     );
 
-    // 3. Get current weather
     const current = weatherData.current;
-    weatherDescriptionElement.textContent =
-        getWeatherDescription(current.weather_code);
 
-    // 4. Display data in HTML
+    weatherDescriptionElement.textContent =
+      getWeatherDescription(current.weather_code);
+
     cityNameElement.textContent =
       `${cityData.name}, ${cityData.country}`;
 
@@ -72,6 +77,10 @@ searchForm.addEventListener("submit", async function (event) {
 
     weatherSection.hidden = true;
     console.error("Error:", error);
+
+  } finally {
+    loadingMessage.hidden = true;
+    searchButton.disabled = false;
+    searchButton.textContent = "Search";
   }
 });
-
