@@ -358,3 +358,23 @@ main {
     grid-template-columns: 1fr;
   }
 }
+.forecast-icon {
+  margin: 14px 0;
+  font-size: 36px;
+}
+
+.forecast-card .forecast-temperature {
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 14px;
+}
+
+.forecast-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.forecast-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}

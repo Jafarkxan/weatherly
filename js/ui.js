@@ -41,6 +41,40 @@ export function getWeatherDescription(code) {
   return weatherDescriptions[code] || "Unknown weather condition";
 }
 
+export function getWeatherIcon(code) {
+  const weatherIcons = {
+    0: "☀️",
+    1: "🌤️",
+    2: "⛅",
+    3: "☁️",
+    45: "🌫️",
+    48: "🌫️",
+    51: "🌦️",
+    53: "🌦️",
+    55: "🌧️",
+    56: "🌧️",
+    57: "🌧️",
+    61: "🌧️",
+    63: "🌧️",
+    65: "🌧️",
+    66: "🌧️",
+    67: "🌧️",
+    71: "🌨️",
+    73: "🌨️",
+    75: "❄️",
+    77: "❄️",
+    80: "🌦️",
+    81: "🌧️",
+    82: "⛈️",
+    85: "🌨️",
+    86: "❄️",
+    95: "⛈️",
+    96: "⛈️",
+    99: "⛈️"
+  };
+
+  return weatherIcons[code] || "🌡️";
+}
 export function renderForecast(dailyData, container) {
   container.innerHTML = "";
 
@@ -57,21 +91,40 @@ export function renderForecast(dailyData, container) {
       month: "short"
     }).format(formattedDate);
 
+    // Weather icon
+    const icon = document.createElement("div");
+    icon.classList.add("forecast-icon");
+    icon.textContent = getWeatherIcon(
+      dailyData.weather_code[index]
+    );
+
+    // Weather description
     const description = document.createElement("p");
     description.textContent = getWeatherDescription(
       dailyData.weather_code[index]
     );
 
+    // Temperature
     const temperature = document.createElement("p");
+    temperature.classList.add("forecast-temperature");
+
     temperature.textContent =
       `${Math.round(dailyData.temperature_2m_max[index])}° / ` +
       `${Math.round(dailyData.temperature_2m_min[index])}°`;
 
+    // Precipitation probability
     const precipitation = document.createElement("p");
     precipitation.textContent =
       `Rain: ${dailyData.precipitation_probability_max[index]}%`;
 
-    card.append(day, description, temperature, precipitation);
+    card.append(
+      day,
+      icon,
+      description,
+      temperature,
+      precipitation
+    );
+
     container.append(card);
   });
 }
