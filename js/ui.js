@@ -40,3 +40,38 @@ export function getWeatherDescription(code) {
 
   return weatherDescriptions[code] || "Unknown weather condition";
 }
+
+export function renderForecast(dailyData, container) {
+  container.innerHTML = "";
+
+  dailyData.time.forEach((date, index) => {
+    const card = document.createElement("div");
+    card.classList.add("forecast-card");
+
+    const day = document.createElement("h3");
+    const formattedDate = new Date(`${date}T00:00:00`);
+
+    day.textContent = new Intl.DateTimeFormat("en", {
+      weekday: "short",
+      day: "numeric",
+      month: "short"
+    }).format(formattedDate);
+
+    const description = document.createElement("p");
+    description.textContent = getWeatherDescription(
+      dailyData.weather_code[index]
+    );
+
+    const temperature = document.createElement("p");
+    temperature.textContent =
+      `${Math.round(dailyData.temperature_2m_max[index])}° / ` +
+      `${Math.round(dailyData.temperature_2m_min[index])}°`;
+
+    const precipitation = document.createElement("p");
+    precipitation.textContent =
+      `Rain: ${dailyData.precipitation_probability_max[index]}%`;
+
+    card.append(day, description, temperature, precipitation);
+    container.append(card);
+  });
+}

@@ -16,12 +16,15 @@ export async function getCityCoordinates(city) {
 }
 
 
-const WEATHER_API_URL = "https://api.open-meteo.com/v1/forecast";
+
+const WEATHER_API_URL =
+  "https://api.open-meteo.com/v1/forecast";
 
 export async function getWeatherData(latitude, longitude) {
   const params = new URLSearchParams({
     latitude: latitude,
     longitude: longitude,
+
     current: [
       "temperature_2m",
       "relative_humidity_2m",
@@ -31,6 +34,15 @@ export async function getWeatherData(latitude, longitude) {
       "weather_code",
       "wind_speed_10m"
     ].join(","),
+
+    daily: [
+      "weather_code",
+      "temperature_2m_max",
+      "temperature_2m_min",
+      "precipitation_probability_max"
+    ].join(","),
+
+    forecast_days: "5",
     timezone: "auto"
   });
 
@@ -46,3 +58,4 @@ export async function getWeatherData(latitude, longitude) {
 
   return data;
 }
+

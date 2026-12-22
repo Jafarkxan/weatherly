@@ -4,7 +4,11 @@ import {
   getWeatherData
 } from "./api.js";
 
-import { getWeatherDescription } from "./ui.js";
+
+import {
+  getWeatherDescription,
+  renderForecast
+} from "./ui.js";
 
 const cityInput = document.querySelector("#city-input");
 const searchForm = document.querySelector("#search-form");
@@ -18,6 +22,10 @@ const windSpeedElement = document.querySelector("#wind-speed");
 const weatherDescriptionElement =
   document.querySelector("#weather-description");
 const loadingMessage = document.querySelector("#loading-message");
+
+const forecastSection = document.querySelector("#forecast-section");
+const forecastContainer = document.querySelector("#forecast-container");
+
 const searchButton = searchForm.querySelector("button");
 
 searchForm.addEventListener("submit", async function (event) {
@@ -41,14 +49,18 @@ searchForm.addEventListener("submit", async function (event) {
     if (!cityData) {
       searchMessage.textContent = "City not found.";
       weatherSection.hidden = true;
+      weatherSection.hidden = true;
+        forecastSection.hidden = true;
       return;
+      
     }
 
     const weatherData = await getWeatherData(
       cityData.latitude,
-      cityData.longitude
+      cityData.longitude,
+      
     );
-
+    console.log(weatherData.daily)
     const current = weatherData.current;
 
     weatherDescriptionElement.textContent =
@@ -70,12 +82,17 @@ searchForm.addEventListener("submit", async function (event) {
       `${current.wind_speed_10m} km/h`;
 
     weatherSection.hidden = false;
+    renderForecast(weatherData.daily, forecastContainer);
+
+    forecastSection.hidden = false;
 
   } catch (error) {
     searchMessage.textContent =
       "Something went wrong. Please try again.";
 
     weatherSection.hidden = true;
+    weatherSection.hidden = true;
+forecastSection.hidden = true;
     console.error("Error:", error);
 
   } finally {
