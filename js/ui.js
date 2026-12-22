@@ -75,7 +75,16 @@ export function getWeatherIcon(code) {
 
   return weatherIcons[code] || "🌡️";
 }
-export function renderForecast(dailyData, container) {
+
+export function convertTemperature(celsius, unit) {
+  if (unit === "F") {
+    return Math.round((celsius * 9) / 5 + 32);
+  }
+
+  return Math.round(celsius);
+}
+
+export function renderForecast(dailyData, container,unit = "C") {
   container.innerHTML = "";
 
   dailyData.time.forEach((date, index) => {
@@ -112,6 +121,18 @@ export function renderForecast(dailyData, container) {
       `${Math.round(dailyData.temperature_2m_max[index])}° / ` +
       `${Math.round(dailyData.temperature_2m_min[index])}°`;
 
+    const maxTemperature = convertTemperature(
+        dailyData.temperature_2m_max[index],
+        unit
+        );
+
+        const minTemperature = convertTemperature(
+        dailyData.temperature_2m_min[index],
+        unit
+        );
+
+temperature.textContent =
+  `${maxTemperature}° / ${minTemperature}°${unit}`;
     // Precipitation probability
     const precipitation = document.createElement("p");
     precipitation.textContent =

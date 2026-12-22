@@ -378,3 +378,27 @@ main {
   transform: translateY(-4px);
   box-shadow: var(--shadow);
 }
+.temperature-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.temperature-toggle button {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.temperature-toggle button.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}

@@ -4,10 +4,10 @@ import {
   getWeatherData
 } from "./api.js";
 
-
 import {
   getWeatherDescription,
-  renderForecast
+  renderForecast,
+  convertTemperature
 } from "./ui.js";
 
 const cityInput = document.querySelector("#city-input");
@@ -27,6 +27,45 @@ const forecastSection = document.querySelector("#forecast-section");
 const forecastContainer = document.querySelector("#forecast-container");
 
 const searchButton = searchForm.querySelector("button");
+const celsiusButton = document.querySelector("#celsius-btn");
+const fahrenheitButton = document.querySelector("#fahrenheit-btn");
+
+let currentWeatherData = null;
+let currentDailyData = null;
+let currentUnit = "C";
+
+function renderWeather() {
+  if (!currentWeatherData || !currentDailyData) {
+    return;
+  }
+
+  const current = currentWeatherData.current;
+
+  temperatureElement.textContent =
+    `${convertTemperature(current.temperature_2m, currentUnit)}°${currentUnit}`;
+
+  feelsLikeElement.textContent =
+    `${convertTemperature(current.apparent_temperature, currentUnit)}°${currentUnit}`;
+
+  renderForecast(currentDailyData, forecastContainer, currentUnit);
+}
+celsiusButton.addEventListener("click", function () {
+  currentUnit = "C";
+
+  celsiusButton.classList.add("active");
+  fahrenheitButton.classList.remove("active");
+
+  renderWeather();
+});
+
+fahrenheitButton.addEventListener("click", function () {
+  currentUnit = "F";
+
+  fahrenheitButton.classList.add("active");
+  celsiusButton.classList.remove("active");
+
+  renderWeather();
+});
 
 searchForm.addEventListener("submit", async function (event) {
   event.preventDefault();
@@ -49,18 +88,18 @@ searchForm.addEventListener("submit", async function (event) {
     if (!cityData) {
       searchMessage.textContent = "City not found.";
       weatherSection.hidden = true;
-      weatherSection.hidden = true;
-        forecastSection.hidden = true;
+      forecastSection.hidden = true;
       return;
-      
     }
 
     const weatherData = await getWeatherData(
       cityData.latitude,
-      cityData.longitude,
-      
+      cityData.longitude
     );
-    console.log(weatherData.daily)
+
+    currentWeatherData = weatherData;
+    currentDailyData = weatherData.daily;
+
     const current = weatherData.current;
 
     weatherDescriptionElement.textContent =
@@ -69,21 +108,15 @@ searchForm.addEventListener("submit", async function (event) {
     cityNameElement.textContent =
       `${cityData.name}, ${cityData.country}`;
 
-    temperatureElement.textContent =
-      `${Math.round(current.temperature_2m)}°C`;
-
-    feelsLikeElement.textContent =
-      `${Math.round(current.apparent_temperature)}°C`;
-
     humidityElement.textContent =
       `${current.relative_humidity_2m}%`;
 
     windSpeedElement.textContent =
       `${current.wind_speed_10m} km/h`;
 
-    weatherSection.hidden = false;
-    renderForecast(weatherData.daily, forecastContainer);
+    renderWeather();
 
+    weatherSection.hidden = false;
     forecastSection.hidden = false;
 
   } catch (error) {
@@ -91,8 +124,7 @@ searchForm.addEventListener("submit", async function (event) {
       "Something went wrong. Please try again.";
 
     weatherSection.hidden = true;
-    weatherSection.hidden = true;
-forecastSection.hidden = true;
+    forecastSection.hidden = true;
     console.error("Error:", error);
 
   } finally {
