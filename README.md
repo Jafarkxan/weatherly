@@ -8,6 +8,13 @@ Weatherly allows users to search for cities and view current weather conditions 
 
 **[Open Weatherly](https://jafarkxan.github.io/weatherly/)**
 
+<<<<<<< HEAD
+=======
+## 📸 Preview
+
+![Weatherly Screenshot](./screenshots/weatherly.png)
+
+>>>>>>> 61775c2 (docs: add project screenshot to README)
 ## ✨ Features
 
 - Search weather by city name
@@ -75,3 +82,9 @@ weatherly/
 **Zafarbek Xudoyqulov**
 
 GitHub: [@Jafarkxan](https://github.com/Jafarkxan)
+
+<<<<<<< HEAD
+GitHub'dagi README matni
+=======
+Kompyuteringizdagi README matni
+>>>>>>> 61775c2
