@@ -2,9 +2,13 @@
 
 A responsive weather forecast application built with HTML, CSS, and Vanilla JavaScript.
 
-Weatherly allows users to search for cities and view current weather conditions and a 5-day forecast.
+Weatherly allows users to search for cities and view current weather conditions and a 5-day weather forecast.
 
-## Features
+## 🚀 Live Demo
+
+**[Open Weatherly](https://jafarkxan.github.io/weatherly/)**
+
+## ✨ Features
 
 - Search weather by city name
 - Display current weather conditions
@@ -15,7 +19,7 @@ Weatherly allows users to search for cities and view current weather conditions 
 - Loading and error states
 - Responsive design for desktop, tablet, and mobile devices
 
-## Technologies
+## 🛠️ Technologies
 
 - HTML5
 - CSS3
@@ -26,21 +30,19 @@ Weatherly allows users to search for cities and view current weather conditions 
 - LocalStorage
 - Git and GitHub
 
-## API
+## 🌐 API
 
 Weather data is provided by [Open-Meteo](https://open-meteo.com/).
 
-The application uses:
-- [Geocoding API](https://open-meteo.com/en/docs/geocoding-api) — to find city coordinates.
-- [Weather Forecast API](https://open-meteo.com/en/docs) — to retrieve current weather and daily forecasts.
+- [Geocoding API](https://open-meteo.com/en/docs/geocoding-api) — finds city coordinates.
+- [Weather Forecast API](https://open-meteo.com/en/docs) — retrieves current weather and daily forecasts.
 
-Weather data is provided by Open-Meteo. Please refer to its terms of use and attribution requirements.
+Please refer to Open-Meteo's terms of use and attribution requirements.
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 weatherly/
-├── assets/
 ├── css/
 │   └── style.css
 ├── js/
@@ -52,7 +54,7 @@ weatherly/
 └── .gitignore
 ```
 
-## Installation
+## 💻 Installation
 
 1. Clone the repository:
 
@@ -68,15 +70,7 @@ weatherly/
 
 3. Run the project using a local development server, such as VS Code Live Server.
 
-## Screenshots
-
-Screenshots will be added soon.
-
-## Live Demo
-
-Coming soon.
-
-## Author
+## 👨‍💻 Author
 
 **Zafarbek Xudoyqulov**
 
