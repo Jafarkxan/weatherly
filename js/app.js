@@ -34,11 +34,16 @@ let currentWeatherData = null;
 let currentDailyData = null;
 let currentUnit = "C";
 
+function updateTemperatureButtons() {
+  celsiusButton.classList.toggle("active", currentUnit === "C");
+  fahrenheitButton.classList.toggle("active", currentUnit === "F");
+}
+
 function renderWeather() {
   if (!currentWeatherData || !currentDailyData) {
     return;
   }
-
+  updateTemperatureButtons();
   const current = currentWeatherData.current;
 
   temperatureElement.textContent =
@@ -84,6 +89,7 @@ searchForm.addEventListener("submit", async function (event) {
 
   try {
     const cityData = await getCityCoordinates(city);
+    
 
     if (!cityData) {
       searchMessage.textContent = "City not found.";
@@ -91,6 +97,7 @@ searchForm.addEventListener("submit", async function (event) {
       forecastSection.hidden = true;
       return;
     }
+    localStorage.setItem("lastCity", cityData.name);
 
     const weatherData = await getWeatherData(
       cityData.latitude,
@@ -133,3 +140,10 @@ searchForm.addEventListener("submit", async function (event) {
     searchButton.textContent = "Search";
   }
 });
+
+const savedCity = localStorage.getItem("lastCity");
+
+if (savedCity) {
+  cityInput.value = savedCity;
+  searchForm.requestSubmit();
+}
