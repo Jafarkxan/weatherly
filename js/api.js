@@ -1,5 +1,10 @@
 
-const GEOCODING_API_URL ="https://geocoding-api.open-meteo.com/v1/search";
+const GEOCODING_API_URL =
+  "https://geocoding-api.open-meteo.com/v1/search";
+
+const WEATHER_API_URL =
+  "https://api.open-meteo.com/v1/forecast";
+
 
 export async function getCityCoordinates(city) {
   const url = `${GEOCODING_API_URL}?name=${encodeURIComponent(city)}&count=1&language=en&format=json`;
@@ -7,7 +12,7 @@ export async function getCityCoordinates(city) {
   const response = await fetch(url);
 
   if (!response.ok) {
-    throw new Error("Failed to fetch city data.");
+    throw new Error("GEOCODING_API_ERROR");
   }
 
   const data = await response.json();
@@ -16,14 +21,14 @@ export async function getCityCoordinates(city) {
 }
 
 
-
-const WEATHER_API_URL =
-  "https://api.open-meteo.com/v1/forecast";
-
 export async function getWeatherData(latitude, longitude) {
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+    throw new Error("INVALID_COORDINATES");
+  }
+
   const params = new URLSearchParams({
-    latitude: latitude,
-    longitude: longitude,
+    latitude,
+    longitude,
 
     current: [
       "temperature_2m",
@@ -51,11 +56,10 @@ export async function getWeatherData(latitude, longitude) {
   const response = await fetch(url);
 
   if (!response.ok) {
-    throw new Error("Failed to fetch weather data.");
+    throw new Error("WEATHER_API_ERROR");
   }
 
   const data = await response.json();
 
   return data;
 }
-

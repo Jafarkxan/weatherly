@@ -32,7 +32,21 @@ const fahrenheitButton = document.querySelector("#fahrenheit-btn");
 
 let currentWeatherData = null;
 let currentDailyData = null;
-let currentUnit = "C";
+
+let currentUnit = localStorage.getItem("temperatureUnit") || "C";
+celsiusButton.addEventListener("click", function () {
+  currentUnit = "C";
+  localStorage.setItem("temperatureUnit", currentUnit);
+
+  renderWeather();
+});
+
+fahrenheitButton.addEventListener("click", function () {
+  currentUnit = "F";
+  localStorage.setItem("temperatureUnit", currentUnit);
+
+  renderWeather();
+});
 
 function updateTemperatureButtons() {
   celsiusButton.classList.toggle("active", currentUnit === "C");
@@ -97,7 +111,6 @@ searchForm.addEventListener("submit", async function (event) {
       forecastSection.hidden = true;
       return;
     }
-    localStorage.setItem("lastCity", cityData.name);
 
     const weatherData = await getWeatherData(
       cityData.latitude,
@@ -106,6 +119,7 @@ searchForm.addEventListener("submit", async function (event) {
 
     currentWeatherData = weatherData;
     currentDailyData = weatherData.daily;
+    localStorage.setItem("lastCity", cityData.name);
 
     const current = weatherData.current;
 
@@ -127,14 +141,25 @@ searchForm.addEventListener("submit", async function (event) {
     forecastSection.hidden = false;
 
   } catch (error) {
+  console.error("Error:", error);
+
+  if (error.message === "GEOCODING_API_ERROR") {
+    searchMessage.textContent =
+      "City search service is unavailable. Try again later.";
+  } else if (error.message === "WEATHER_API_ERROR") {
+    searchMessage.textContent =
+      "Weather service is unavailable. Try again later.";
+  } else if (error instanceof TypeError) {
+    searchMessage.textContent =
+      "Network error. Check your internet connection.";
+  } else {
     searchMessage.textContent =
       "Something went wrong. Please try again.";
+  }
 
-    weatherSection.hidden = true;
-    forecastSection.hidden = true;
-    console.error("Error:", error);
-
-  } finally {
+  weatherSection.hidden = true;
+  forecastSection.hidden = true;
+} finally {
     loadingMessage.hidden = true;
     searchButton.disabled = false;
     searchButton.textContent = "Search";
